@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frohe Weihnachten, Papa ❤️</title>
+
+<style>
+:root {
+  --night: #10172b;
+  --gold: #e8c98c;
+  --cream: #fff7e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  background: linear-gradient(
+    145deg,
+    #10172b,
+    #1d2b4a,
+    #34263b
+  );
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* POLARLICHTER */
+
+#aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .5;
+  filter: blur(45px);
+}
+
+.glow {
+  position: absolute;
+  width: 55vw;
+  height: 35vw;
+  border-radius: 50%;
+  background: #527eb5;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.glow:nth-child(2) {
+  background: #a45d78;
+  width: 45vw;
+  height: 40vw;
+  right: -10%;
+  top: 35%;
+}
+
+.glow:nth-child(3) {
+  background: #b89a5c;
+  width: 30vw;
+  height: 25vw;
+  left: 25%;
+  bottom: -15%;
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-8vw, -4vh) scale(.8);
+  }
+  to {
+    transform: translate(12vw, 8vh) scale(1.25);
+  }
+}
+
+/* STERNENHIMMEL */
+
+#stars,
+#sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #fff4d5;
+  animation: twinkle ease-in-out infinite alternate;
+  text-shadow: 0 0 12px white;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .15;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+/* STERNSCHNUPPEN */
+
+.shooting {
+  position: absolute;
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #fff8d8,
+    transparent
+  );
+  transform: rotate(-35deg);
+  animation: shoot 7s linear infinite;
+  opacity: 0;
+}
+
+@keyframes shoot {
+  0% {
+    transform: translate(0,0) rotate(-35deg);
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  12% {
+    transform: translate(-320px,220px) rotate(-35deg);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* STARTSEITE */
+
+header {
+  position: relative;
+  z-index: 1;
+  min-height: 88vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 80px 22px;
+}
+
+.hero {
+  max-width: 850px;
+}
+
+.kicker {
+  font: 600 11px Arial, sans-serif;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+h1 {
+  font-size: clamp(3.4rem, 10vw, 7.5rem);
+  font-weight: normal;
+  line-height: .98;
+  margin: 24px 0;
+  color: #fff8e9;
+  text-shadow: 0 0 35px #e8c98c44;
+}
+
+h1 span {
+  display: block;
+  color: var(--gold);
+  font-style: italic;
+  font-size: .72em;
+  margin-top: 12px;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  line-height: 1.8;
+  color: #d7dfef;
+  max-width: 650px;
+  margin: 26px auto;
+}
+
+.scroll {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 13px 22px;
+  border: 1px solid #e8c98c99;
+  border-radius: 30px;
+  color: var(--gold);
+  text-decoration: none;
+  font: 12px Arial, sans-serif;
+  letter-spacing: .18em;
+  transition: .3s;
+}
+
+.scroll:hover {
+  background: #e8c98c22;
+  transform: translateY(-3px);
+}
+
+/* BRIEF */
+
+main {
+  position: relative;
+  z-index: 1;
+  padding: 0 18px 70px;
+}
+
+.letter {
+  max-width: 850px;
+  margin: -35px auto 80px;
+  padding: clamp(30px, 6vw, 70px);
+  background: linear-gradient(
+    145deg,
+    #fff9ed,
+    #f1e4d1
+  );
+  color: #354052;
+  border-radius: 4px;
+  box-shadow: 0 28px 90px #0007;
+  position: relative;
+}
+
+.letter:before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #c5a46d99;
+  pointer-events: none;
+}
+
+.letter-head {
+  text-align: center;
+  color: #997447;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #293d5d;
+  font-weight: normal;
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 18px 0 35px;
+}
+
+.letter p {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.95;
+  margin-bottom: 20px;
+}
+
+.salute {
+  font-style: italic;
+  color: #293d5d;
+}
+
+.signature {
+  font-style: italic;
+  color: #a35f68;
+  font-size: 1.35rem !important;
+  margin-top: 30px;
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #b38a54;
+  font-size: 25px;
+  margin: 30px 0;
+}
+
+.ornament:before,
+.ornament:after {
+  content: "";
+  height: 1px;
+  width: 75px;
+  background: #c5a46d;
+}
+
+/* FOTO */
+
+.photo-section {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 15px;
+}
+
+.photo-section h2 {
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  font-weight: normal;
+  margin: 14px 0 30px;
+}
+
+.frame {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 14px;
+  background: #fff8e9;
+  box-shadow: 0 25px 80px #0008;
+  transform: rotate(.5deg);
+  transition: transform .5s;
+}
+
+.frame:hover {
+  transform: rotate(0) scale(1.01);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  max-width: 650px;
+  margin: 28px auto;
+  color: #e5d7c3;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+/* ABSCHLUSS */
+
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 75px 20px 90px;
+}
+
+footer .final {
+  font-size: clamp(2.7rem, 8vw, 5.7rem);
+  font-style: italic;
+  color: var(--gold);
+  text-shadow: 0 0 30px #e8c98c44;
+}
+
+footer p {
+  color: #d7dfef;
+  margin-top: 16px;
+}
+
+@media(max-width: 600px) {
+  header {
+    min-height: 78vh;
+  }
+
+  .letter {
+    margin-top: -20px;
+  }
+
+  .letter p {
+    font-size: 16px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- POLARLICHTER -->
+<div id="aurora">
+  <div class="glow"></div>
+  <div class="glow"></div>
+  <div class="glow"></div>
+</div>
+
+<!-- STERNE -->
+<div id="stars"></div>
+<div id="sparkles"></div>
+
+<!-- STARTSEITE -->
+<header>
+  <div class="hero">
+
+    <div class="kicker">
+      Ein Weihnachtsgruß von Herzen · 2026
+    </div>
+
+    <h1>
+      Für meinen
+      <span>lieben Papa</span>
+    </h1>
+
+    <p>
+      Ein Brief für einen ganz besonderen Menschen –
+      voller Dankbarkeit, schöner Erinnerungen
+      und ganz viel Liebe.
+    </p>
+
+    <a class="scroll" href="#brief">
+      Deinen Brief entdecken ↓
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+<!-- WEIHNACHTSBRIEF -->
+
+<article class="letter" id="brief">
+
+  <div class="letter-head">
+    Ein paar Worte, die von Herzen kommen
+  </div>
+
+  <h2>Frohe Weihnachten, Papa</h2>
+
+  <p class="salute">Lieber Papa,</p>
+
+  <p>
+    frohe Weihnachten! ❤️ Heute möchte ich dir einen
+    ganz besonderen Brief schreiben, weil ich dir
+    einfach einmal sagen möchte, wie dankbar ich bin,
+    dich als Papa zu haben. Manchmal sagt man solche
+    Dinge im Alltag viel zu selten. Oft ist alles
+    selbstverständlich, man macht Witze, redet über
+    ganz normale Dinge oder diskutiert auch mal.
+    Aber gerade heute möchte ich mir die Zeit nehmen,
+    dir zu sagen, wie viel du mir bedeutest.
+  </p>
+
+  <p>
+    Wenn ich an dich denke, fällt mir auf, wie viel du
+    eigentlich für mich machst. Du bist jemand, auf
+    den ich mich verlassen kann. Egal ob ich Hilfe
+    brauche, eine Frage habe oder einfach jemanden
+    zum Reden brauche – ich weiß, dass ich zu dir
+    kommen kann. Auch wenn du vielleicht nicht immer
+    alles sofort verstehst oder wir manchmal
+    unterschiedlicher Meinung sind, weiß ich, dass
+    du es gut mit mir meinst und nur das Beste für
+    mich möchtest.
+  </p>
+
+  <p>
+    Danke, dass du dich um mich kümmerst, mich
+    unterstützt und immer wieder für mich da bist.
+    Danke für die vielen kleinen Dinge, die man
+    vielleicht gar nicht sofort bemerkt. Für deine
+    Hilfe, deine Zeit, deine Geduld und dafür, dass
+    du dich immer wieder bemühst, dass es mir gut
+    geht. Ich weiß, dass das alles nicht
+    selbstverständlich ist und ich bin wirklich
+    froh, dass ich dich habe.
+  </p>
+
+  <p>
+    Ich finde es auch schön, dass wir zusammen
+    lachen, Spaß haben und gemeinsame Erinnerungen
+    sammeln können. Es sind nicht immer die großen
+    Dinge, die am meisten zählen. Oft sind es gerade
+    die ganz normalen Momente, die einem später
+    besonders in Erinnerung bleiben. Die Gespräche,
+    die kleinen Späße, gemeinsame Unternehmungen
+    und einfach die Zeit, die wir miteinander
+    verbringen.
+  </p>
+
+  <p>
+    Natürlich läuft auch bei uns nicht immer alles
+    perfekt. Manchmal bin ich vielleicht frech,
+    diskutiere zu viel oder höre nicht direkt auf
+    das, was du sagst. Vielleicht bin ich auch
+    manchmal genervt, obwohl du es eigentlich nur
+    gut meinst. Dafür möchte ich mich auch bedanken,
+    dass du trotzdem Geduld mit mir hast. Ich weiß,
+    dass ich nicht immer einfach bin, aber ich hoffe,
+    du weißt, dass ich dich trotzdem unglaublich
+    lieb habe.
+  </p>
+
+  <p>
+    Ich möchte dir auch sagen, dass ich stolz bin,
+    dich als Papa zu haben. Du gibst mir Sicherheit
+    und das Gefühl, dass ich nicht alles alleine
+    schaffen muss. Es ist schön zu wissen, dass es
+    jemanden gibt, der hinter mir steht, mich
+    unterstützt und an mich glaubt. Auch wenn ich
+    es vielleicht nicht immer zeige, bedeutet mir
+    das wirklich sehr viel.
+  </p>
+
+  <p>
+    Zu Weihnachten wünsche ich dir vor allem
+    Gesundheit, Glück und ganz viele schöne Momente.
+    Ich hoffe, dass du dich über die Feiertage
+    entspannen kannst, nicht zu viel Stress hast und
+    die Zeit mit uns genießen kannst. Du sollst
+    wissen, dass du genauso viel Liebe und
+    Aufmerksamkeit verdient hast, wie du uns das
+    ganze Jahr über gibst.
+  </p>
+
+  <p>
+    Für das neue Jahr wünsche ich dir, dass viele
+    deiner Wünsche in Erfüllung gehen, dass du viel
+    lachen kannst und dass wir noch viele schöne
+    Erinnerungen zusammen erleben. Ich möchte mir
+    auch vornehmen, dir öfter zu zeigen, wie dankbar
+    ich bin, und nicht immer wegen jeder Kleinigkeit
+    zu diskutieren. Versprechen kann ich natürlich
+    nicht, dass es immer klappt, aber ich gebe mir
+    Mühe!
+  </p>
+
+  <p>
+    Danke für alles, Papa. Danke, dass du mein Papa
+    bist, dass du mich auf meinem Weg begleitest und
+    dass ich immer auf dich zählen kann. Egal wie
+    groß ich werde und wie viel sich im Leben noch
+    verändert, du wirst immer einen ganz besonderen
+    Platz in meinem Herzen haben.
+  </p>
+
+  <div class="ornament">✦</div>
+
+  <p>
+    Ich hab dich ganz doll lieb, Papa! Ich wünsche
+    dir von Herzen frohe Weihnachten und hoffe,
+    dass wir heute einen wunderschönen Tag zusammen
+    verbringen. ❤️
+  </p>
+
+  <p class="signature">Dein Jean ♡</p>
+
+</article>
+
+<!-- FOTO -->
+
+<section class="photo-section">
+
+  <div class="kicker">
+    Unsere gemeinsamen Momente
+  </div>
+
+  <h2>Erinnerungen, die bleiben</h2>
+
+  <div class="frame">
+
+    <!-- Foto muss papa-foto.jpeg heißen -->
+    <img
+      src="papa-foto.jpeg"
+      alt="Ein gemeinsamer schöner Moment"
+    >
+
+  </div>
+
+  <p class="caption">
+    Die schönsten Erinnerungen entstehen gemeinsam.
+    Danke für alles, Papa. ❤️
+  </p>
+
+</section>
+
+</main>
+
+<!-- ABSCHLUSS -->
+
+<footer>
+
+  <div class="final">
+    Frohe Weihnachten, Papa!
+  </div>
+
+  <p>
+    Von Herzen · Dein Jean ❤️
+  </p>
+
+</footer>
+
+<script>
+
+// STERNENHIMMEL ERZEUGEN
+
+const reduced = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reduced) {
+
+  const stars = document.getElementById("stars");
+
+  for (let i = 0; i < 95; i++) {
+
+    const s = document.createElement("span");
+
+    s.className = "star";
+    s.textContent = "✦";
+
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+
+    s.style.fontSize =
+      (4 + Math.random() * 10) + "px";
+
+    s.style.animationDuration =
+      (1.5 + Math.random() * 4) + "s";
+
+    s.style.animationDelay =
+      (-Math.random() * 5) + "s";
+
+    stars.appendChild(s);
+
+  }
+
+  // STERNSCHNUPPEN
+
+  const sparkles = document.getElementById("sparkles");
+
+  for (let i = 0; i < 5; i++) {
+
+    const shooting = document.createElement("span");
+
+    shooting.className = "shooting";
+
+    shooting.style.left =
+      (20 + Math.random() * 100) + "%";
+
+    shooting.style.top =
+      (Math.random() * 65) + "%";
+
+    shooting.style.animationDelay =
+      (i * 3.2) + "s";
+
+    sparkles.appendChild(shooting);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
